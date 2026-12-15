@@ -1,0 +1,9 @@
+# Dinh dang: soPhong|loaiPhong|sucChua|donGia|trangThai(0=Trong,1=DangSuDung)
+205|Double|4|750000|0
+102|Single|2|450000|1
+305|VIP|4|1200000|0
+101|Single|1|450000|0
+108|Double|3|700000|0
+201|Family|6|1100000|1
+310|VIP|2|1500000|0
+203|Single|2|450000|0

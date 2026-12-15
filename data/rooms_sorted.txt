@@ -1,0 +1,11 @@
+# Du lieu tang dan de kiem thu truong hop cay lech O(n)
+101|Single|1|400000|0
+102|Single|2|450000|0
+103|Double|2|600000|1
+104|Double|3|650000|0
+105|VIP|4|1200000|0
+106|Family|5|1000000|0
+107|Single|1|400000|1
+108|Double|4|700000|0
+109|VIP|2|1300000|0
+110|Family|6|1150000|0
