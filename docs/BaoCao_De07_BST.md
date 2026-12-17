@@ -2,18 +2,18 @@
 
 ## 1. Kiến trúc & Phân công 3 thành viên
 
-Dự án đặt tại `Inclass/11. Day 11 - BTL/De07_QuanLyPhong_BST/`, tổ chức theo mô hình tách biệt giao diện (`.h`) và cài đặt (`.cpp`):
+Dự án đặt tại `Inclass/11. Day 11 - BTL/CTDL-Nhom-07/`, tổ chức theo mô hình tách biệt giao diện (`.h`) và cài đặt (`.cpp`):
 
-* **Người 1 (`Room.h`, `RoomBST.h`, `RoomBST_Core.cpp`):**
+* **Nguyễn Việt Cường — A52347 (`Room.h`, `RoomBST.h`, `RoomBST_Core.cpp`):**
   * Cấu trúc `Room` (khóa `roomNumber > 0`, `roomType`, `capacity > 0`, `price >= 0`, `isOccupied`).
   * Cây `RoomBST` tự cài đặt bằng con trỏ `BinaryNode* root` (không dùng `std::map`/`std::set`).
   * Các thao tác lõi: `insert` (chặn trùng khóa), `update` (giữ nguyên khóa), `remove` (đủ 4 trường hợp: nút lá, 1 con, 2 con, nút gốc; chặn xóa phòng đang sử dụng), `find`, `height`, `makeEmpty` (Post-order), đếm số phép so sánh.
-* **Người 2 (`RoomBST_Query.cpp`, `RoomLog.h/.cpp`):**
+* **Nguyễn Tuấn Tú — A52276 (`RoomBST_Query.cpp`, `RoomLog.h/.cpp`):**
   * Duyệt `In-order` liệt kê phòng tăng dần; `rangeSearch` tìm phòng trống thuộc `[L, R]` đủ sức chứa.
   * Thống kê: số phòng theo loại, tỷ lệ đang sử dụng, danh sách phòng đơn giá thấp nhất.
   * Lưu/nạp file dữ liệu (`rooms.txt`) và `rebuildBalanced()` dựng lại cây cân bằng từ dãy In-order bằng Chia để trị.
   * **Phần mở rộng (Phương án A):** `RoomLog` — Lưu nhật ký nhận/trả phòng (`NHAN_PHONG` / `TRA_PHONG` kèm thời gian thực và ghi chú), hỗ trợ lọc theo số phòng và lưu/nạp file nhật ký.
-* **Người 3 (`RoomManager.h/.cpp`, `main.cpp`, `tests/test_bst.cpp`, `docs/BaoCao_De07_BST.md`):**
+* **Trần Lâm Bách — A53643 (`RoomManager.h/.cpp`, `main.cpp`, `tests/test_bst.cpp`, `docs/`):**
   * Điều phối nghiệp vụ `checkIn` / `checkOut` tự động ghi nhật ký vào `RoomLog`.
   * Giao diện Menu CLI, bộ kiểm thử tự động và tổng hợp báo cáo.
 
@@ -57,14 +57,22 @@ $\Rightarrow$ Chiều cao giảm từ **62 xuống 5**, tổng số phép so sá
 
 ## 5. Hướng dẫn biên dịch và chạy
 
-Tại `De07_QuanLyPhong_BST/src/`:
+Tại `CTDL-Nhom-07/src/`:
 ```powershell
+# Biên dịch bằng g++
 g++ -std=c++17 -Wall -Wextra -Werror RoomBST_Core.cpp RoomBST_Query.cpp RoomLog.cpp RoomManager.cpp main.cpp -o main.exe
 .\main.exe
+
+# Hoặc biên dịch bằng MSVC trong Command Prompt (cmd)
+cl /EHsc /std:c++17 *.cpp /Fe:main.exe && main
 ```
 
-Tại `De07_QuanLyPhong_BST/tests/`:
+Tại `CTDL-Nhom-07/tests/`:
 ```powershell
+# Biên dịch bằng g++
 g++ -std=c++17 -Wall -Wextra -Werror ..\src\RoomBST_Core.cpp ..\src\RoomBST_Query.cpp ..\src\RoomLog.cpp ..\src\RoomManager.cpp test_bst.cpp -o test_bst.exe
 .\test_bst.exe
+
+# Hoặc biên dịch bằng MSVC trong Command Prompt (cmd)
+cl /EHsc /std:c++17 ..\src\RoomBST_Core.cpp ..\src\RoomBST_Query.cpp ..\src\RoomLog.cpp ..\src\RoomManager.cpp test_bst.cpp /Fe:test_bst.exe && test_bst
 ```

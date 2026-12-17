@@ -253,14 +253,20 @@ int main() {
                 int sub = readInt("1. Xem tat ca nhat ky | 2. Loc theo so phong: ");
                 if (sub == 1) {
                     printLogs(manager.getAllLogs());
-                } else {
+                } else if (sub == 2) {
                     int num = readInt("Nhap so phong can xem nhat ky: ");
                     printLogs(manager.getLogsByRoom(num));
+                } else {
+                    std::cout << "Lua chon khong hop le.\n";
                 }
                 break;
             }
             case 14: {
                 int sub = readInt("1. Luu nhat ky ra file | 2. Nap nhat ky tu file: ");
+                if (sub != 1 && sub != 2) {
+                    std::cout << "Lua chon khong hop le.\n";
+                    break;
+                }
                 std::string path = readLine("Duong dan file (Enter de dung " + defaultLogFile + "): ");
                 if (path.empty()) path = defaultLogFile;
                 if (sub == 1) {

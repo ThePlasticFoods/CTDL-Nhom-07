@@ -10,9 +10,9 @@
 ### Phân công vai trò
 | Thành viên | Vai trò chính | Các chức năng & module phụ trách |
 | :--- | :--- | :--- |
-| **Người 1** | **Core BST & Data Model** | - Thiết kế `Room.h` (`struct Room`: số phòng $> 0$, loại phòng, sức chứa $> 0$, đơn giá $\ge 0$, trạng thái Trống / Đang sử dụng).<br>- Cài đặt lớp `RoomBST` (`RoomBST.h`, `RoomBST_Core.cpp`) bằng con trỏ `BinaryNode* root`.<br>- Chức năng 1: Thêm (chặn trùng số phòng), Sửa (giữ nguyên khóa, kiểm tra đơn giá $\ge 0$, sức chứa $> 0$), Xóa (đủ 4 ca: nút lá, 1 con, 2 con, nút gốc; chặn xóa phòng đang sử dụng).<br>- Chức năng 2: Tra cứu phòng theo số phòng.<br>- Bộ đếm số phép so sánh (`compareCount`) và hàm tính chiều cao `height()` của cây. |
-| **Người 2** | **Truy vấn, Thống kê, File I/O & Cân bằng** | - Chức năng 4: Liệt kê phòng theo số tăng dần bằng duyệt **In-order**.<br>- Chức năng 5: Tìm các phòng trống có số thuộc đoạn `[L, R]` và đủ sức chứa yêu cầu (cắt tỉa nhánh BST).<br>- Chức năng 6: Thống kê số phòng theo loại, tỷ lệ đang sử dụng, các phòng có đơn giá thấp nhất.<br>- Chức năng 7: Lưu/nạp dữ liệu từ file; **xây dựng lại cây cân bằng** từ dãy In-order (Chia để trị).<br>- Đo chiều cao `h` và số phép so sánh trên cùng tập truy vấn **trước và sau** khi xây lại cây.<br>- Phần mở rộng (đã chọn): **Lưu nhật ký nhận/trả phòng** (`RoomLog`: ghi nhận lịch sử Check-in/Check-out theo thời gian, xem toàn bộ hoặc lọc theo số phòng, lưu/nạp file nhật ký). |
-| **Người 3** | **Nghiệp vụ, Giao diện CLI, Kiểm thử & Báo cáo** | - Chức năng 3: Nghiệp vụ **Nhận phòng / Trả phòng** (cập nhật trạng thái; từ chối thao tác không phù hợp trạng thái hiện tại).<br>- Giao diện Menu CLI (`main.cpp`) & kiểm tra dữ liệu nhập.<br>- Bộ test tự động (`tests/test_bst.cpp`): cây rỗng, 1 nút, xóa lá/1 con/2 con/gốc, cấm xóa phòng đang dùng, nhập số phòng tăng dần gây lệch $O(n)$, đoạn `[L, R]` không có kết quả.<br>- Tổng hợp báo cáo kỹ thuật (`BaoCao_De07_BST.md`). |
+| **Nguyễn Việt Cường (A52347)** | **Core BST & Data Model** | - Thiết kế `Room.h` (`struct Room`: số phòng $> 0$, loại phòng, sức chứa $> 0$, đơn giá $\ge 0$, trạng thái Trống / Đang sử dụng).<br>- Cài đặt lớp `RoomBST` (`RoomBST.h`, `RoomBST_Core.cpp`) bằng con trỏ `BinaryNode* root`.<br>- Chức năng 1: Thêm (chặn trùng số phòng), Sửa (giữ nguyên khóa, kiểm tra đơn giá $\ge 0$, sức chứa $> 0$), Xóa (đủ 4 ca: nút lá, 1 con, 2 con, nút gốc; chặn xóa phòng đang sử dụng).<br>- Chức năng 2: Tra cứu phòng theo số phòng.<br>- Bộ đếm số phép so sánh (`compareCount`) và hàm tính chiều cao `height()` của cây. |
+| **Nguyễn Tuấn Tú (A52276)** | **Truy vấn, Thống kê, File I/O & Cân bằng** | - Chức năng 4: Liệt kê phòng theo số tăng dần bằng duyệt **In-order**.<br>- Chức năng 5: Tìm các phòng trống có số thuộc đoạn `[L, R]` và đủ sức chứa yêu cầu (cắt tỉa nhánh BST).<br>- Chức năng 6: Thống kê số phòng theo loại, tỷ lệ đang sử dụng, các phòng có đơn giá thấp nhất.<br>- Chức năng 7: Lưu/nạp dữ liệu từ file; **xây dựng lại cây cân bằng** từ dãy In-order (Chia để trị).<br>- Đo chiều cao `h` và số phép so sánh trên cùng tập truy vấn **trước và sau** khi xây lại cây.<br>- Phần mở rộng (đã chọn): **Lưu nhật ký nhận/trả phòng** (`RoomLog`: ghi nhận lịch sử Check-in/Check-out theo thời gian, xem toàn bộ hoặc lọc theo số phòng, lưu/nạp file nhật ký). |
+| **Trần Lâm Bách (A53643)** | **Nghiệp vụ, Giao diện CLI, Kiểm thử & Báo cáo** | - Chức năng 3: Nghiệp vụ **Nhận phòng / Trả phòng** (cập nhật trạng thái; từ chối thao tác không phù hợp trạng thái hiện tại).<br>- Giao diện Menu CLI (`main.cpp`) & kiểm tra dữ liệu nhập.<br>- Bộ test tự động (`tests/test_bst.cpp`): cây rỗng, 1 nút, xóa lá/1 con/2 con/gốc, cấm xóa phòng đang dùng, nhập số phòng tăng dần gây lệch $O(n)$, đoạn `[L, R]` không có kết quả.<br>- Tổng hợp báo cáo kỹ thuật (`BaoCao_De07_BST.md`, `BaoCao_BTL_De07_CTDL.docx`). |
 
 ### Quy trình phối hợp 4 giai đoạn
 ```text
@@ -48,28 +48,25 @@
    - Cấu trúc `BinarySearchTree` (`BinaryNode`, `root`), `insert`, `contains`/search, `findMin`, `remove` (lá, 1 con, 2 con), và bài toán tìm các nút trong khoảng $[k_1; k_2]$.
 6. **`Chuong 11-Cac ky thuat thiet ke thuat toan_v1.pdf`**
    - Kỹ thuật **Chia để trị** để dựng lại cây BST cân bằng từ mảng In-order đã sắp xếp trong $O(n)$.
-7. **`Chuong 8-Bang bam.pdf` / `Chuong 3-Danh sach lien ket.pdf`** *(nếu chọn mở rộng chỉ mục loại phòng)*
-   - Cài đặt chỉ mục phụ bằng bảng băm nối kết tự viết.
-
----
-
-## 3. Cấu trúc thư mục & file dự kiến trong `11. Day 11 - BTL`
+## 3. Cấu trúc thư mục & file trong `11. Day 11 - BTL`
 
 ```text
 Inclass/11. Day 11 - BTL/
 ├── CTDL_GT04..pdf
-└── De07_QuanLyPhong_BST/
+├── HuongDan_Code_ThuatToan_Va_TestCase_De07.md
+└── CTDL-Nhom-07/
     ├── docs/
-    │   ├── KeHoach_Va_Flow_3Nguoi.md   <-- Kế hoạch & flow (file này)
-    │   └── BaoCao_De07_BST.md          <-- Báo cáo thuật toán & bảng đo thực nghiệm
-    ├── src/                            <-- (Chờ confirm trước khi tạo)
+    │   ├── KeHoach_Va_Flow_3Nguoi.md
+    │   ├── BaoCao_De07_BST.md
+    │   └── BaoCao_BTL_De07_CTDL.docx
+    ├── src/
     │   ├── Room.h
     │   ├── RoomBST.h
-    │   ├── RoomBST_Core.cpp            <-- Người 1
-    │   ├── RoomBST_Query.cpp           <-- Người 2
-    │   ├── (Module mở rộng)            <-- Người 2
-    │   ├── RoomManager.h / .cpp        <-- Người 3
-    │   └── main.cpp                    <-- Người 3
+    │   ├── RoomBST_Core.cpp            <-- Nguyễn Việt Cường (A52347)
+    │   ├── RoomBST_Query.cpp           <-- Nguyễn Tuấn Tú (A52276)
+    │   ├── RoomLog.h / .cpp            <-- Nguyễn Tuấn Tú (A52276)
+    │   ├── RoomManager.h / .cpp        <-- Trần Lâm Bách (A53643)
+    │   └── main.cpp                    <-- Trần Lâm Bách (A53643)
     ├── data/
     │   ├── rooms.txt
     │   └── rooms_sorted.txt
